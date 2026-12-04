@@ -13,6 +13,8 @@ import stockRouter from './src/routes/admin/stock/stock.route.js'
 import cartRouter from './src/routes/cart.route.js'
 import orderRouter from './src/routes/order.routes.js'
 import bannerRouter from './src/routes/admin/website-management/banner.routes.js'
+import contactRouter from './src/routes/admin/contact/contact.routes.js'
+import announcementRouter from './src/routes/admin/website-management/announcement.routes.js'
 import errorHandlingMiddleware from './src/middlewares/errorhandling.js'
 import notFoundMiddleware from './src/middlewares/notfound.js'
 import rateLimitMiddleware from './src/middlewares/ratelimit.js'
@@ -46,6 +48,8 @@ app.use('/cart/api', cartRouter)
 app.use('/order/api', orderRouter)
 // website management routes
 app.use('/admin/api', bannerRouter)
+app.use('/admin/api', contactRouter)
+app.use('/admin/api', announcementRouter)
 
 // Not-found middleware must come after all route mounts.
 app.use(notFoundMiddleware)

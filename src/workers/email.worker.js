@@ -27,7 +27,7 @@ const worker = new Worker(
         // console.log('Accepted:', info.accepted)
         // console.log('Rejected:', info.rejected)
 
-        console.log(color.yellow('processing email job', job.id))
+        console.log(color.blue('processing email job', job.id))
     }, { connection }
 )
 

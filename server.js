@@ -11,18 +11,29 @@ import productRouter from './src/routes/admin/product/product.route.js'
 import adminOrderRouter from './src/routes/admin/order/order.route.js'
 import stockRouter from './src/routes/admin/stock/stock.route.js'
 import cartRouter from './src/routes/cart.route.js'
+import reviewRouter from './src/routes/review.routes.js'
 import orderRouter from './src/routes/order.routes.js'
 import bannerRouter from './src/routes/admin/website-management/banner.routes.js'
 import contactRouter from './src/routes/admin/contact/contact.routes.js'
 import announcementRouter from './src/routes/admin/website-management/announcement.routes.js'
+import websiteBrandingRouter from './src/routes/admin/website-setting/websitebranding.routes.js'
+import websiteGeneralSettingRouter from './src/routes/admin/website-setting/websiteGeneralSetting.route.js'
 import errorHandlingMiddleware from './src/middlewares/errorhandling.js'
 import notFoundMiddleware from './src/middlewares/notfound.js'
 import rateLimitMiddleware from './src/middlewares/ratelimit.js'
 import redis from './src/config/redis.js'
 import './src/workers/email.worker.js'
+import compression from 'compression'
 dotenv.config()
 
 const app = express()
+app.use(compression({
+    threshold: 10 * 1024, // Compress responses only if the response size is greater than 10KB
+    filter: (req, res) => {
+    if (req.headers['x-no-compression']) {
+        return false
+    }
+}}))
 app.use(morgan('dev'))
 app.use(rateLimitMiddleware)
 Db()
@@ -44,12 +55,17 @@ app.use('/admin/api', adminOrderRouter)
 app.use('/admin/api', stockRouter)
 // cart routes
 app.use('/cart/api', cartRouter)
+// review routes
+app.use('/review/api', reviewRouter)
 // order routes
 app.use('/order/api', orderRouter)
 // website management routes
 app.use('/admin/api', bannerRouter)
 app.use('/admin/api', contactRouter)
 app.use('/admin/api', announcementRouter)
+// website setting routes
+app.use('/admin/api', websiteBrandingRouter)
+app.use('/admin/api', websiteGeneralSettingRouter)
 
 // Not-found middleware must come after all route mounts.
 app.use(notFoundMiddleware)
